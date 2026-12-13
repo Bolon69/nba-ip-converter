@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA IP Converter</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 20px;
+  color: #172033;
+}
+.container {
+  max-width: 750px;
+  margin: 25px auto;
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px #0001;
+}
+h2 { margin-top: 0; color: #164e9a; }
+label {
+  display: block;
+  font-weight: bold;
+  margin: 16px 0 8px;
+}
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+}
+textarea {
+  min-height: 220px;
+  resize: vertical;
+  font-family: monospace;
+}
+button {
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 12px 5px 0 0;
+}
+.convert { background: #2563eb; color: white; }
+.copy { background: #16a34a; color: white; }
+.clear { background: #e2e8f0; color: #172033; }
+.result {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  min-height: 220px;
+  white-space: pre-wrap;
+  padding: 14px;
+  border-radius: 8px;
+  font-family: monospace;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.info {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+#status { color: #dc2626; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>NBA IP Converter</h2>
+  <p class="info">Konversi IP Address menjadi kode NBA secara otomatis.</p>
+
+  <label>Prefix kode</label>
+  <input id="prefix" value="NBA">
+
+  <label>Daftar IP Address</label>
+  <textarea id="ips" placeholder="10.55.1.12&#10;10.55.1.17&#10;10.55.2.16"></textarea>
+
+  <button class="convert" onclick="convert()">CONVERT IP</button>
+  <button class="clear" onclick="clearAll()">RESET</button>
+
+  <label>Hasil Konversi</label>
+  <div class="result" id="output">Hasil akan muncul di sini...</div>
+
+  <button class="copy" onclick="copyResult()">SALIN HASIL</button>
+  <p id="count" class="info">Total: 0 IP</p>
+  <p id="status"></p>
+
+  <hr>
+  <p class="info">
+    Contoh aturan:<br>
+    10 = NBA<br>
+    55 = E5<br>
+    56 = E6<br>
+    66 = F6<br>
+    81 = H1<br>
+    1–6 = A–F<br>
+    12 = 1.2
+  </p>
+</div>
+
+<script>
+function convert() {
+  const prefix = document.getElementById("prefix").value.trim();
+  const input = document.getElementById("ips").value;
+  const output = [];
+  const errors = [];
+
+  if (!prefix) {
+    document.getElementById("status").textContent =
+      "Prefix tidak boleh kosong.";
+    return;
+  }
+
+  const lines = input.split(/\r?\n/);
+
+  lines.forEach((line, index) => {
+    const ip = line.trim();
+    if (!ip) return;
+
+    const match = ip.match(
+      /^10\.(\d{1,3})\.([1-6])\.(\d{1,3})$/
+    );
+
+    if (!match) {
+      errors.push("Baris " + (index + 1) + ": " + ip);
+      return;
+    }
+
+    const second = Number(match[1]);
+    const third = Number(match[2]);
+    const last = Number(match[3]);
+
+    if (
+      second < 10 || second > 99 ||
+      last < 10 || last > 99
+    ) {
+      errors.push("Baris " + (index + 1) + ": " + ip);
+      return;
+    }
+
+    const letters = "ABCDEFGHI";
+    const code = letters[Math.floor(second / 10) - 1];
+    const secondCode = code + (second % 10);
+    const thirdCode = "ABCDEF"[third - 1];
+
+    const lastCode =
+      Math.floor(last / 10) + "." + (last % 10);
+
+    output.push(
+      `${prefix}.${secondCode}.${thirdCode}.${lastCode}`
+    );
+  });
+
+  document.getElementById("output").textContent =
+    output.join("\n") || "Tidak ada IP valid.";
+
+  document.getElementById("count").textContent =
+    "Total berhasil: " + output.length +
+    " IP | Gagal: " + errors.length + " IP";
+
+  document.getElementById("status").textContent =
+    errors.length
+      ? "IP tidak valid:\n" + errors.join("\n")
+      : "Semua IP berhasil dikonversi.";
+}
+
+function copyResult() {
+  const text = document.getElementById("output").textContent;
+  if (!text || text === "Hasil akan muncul di sini..." ||
+      text === "Tidak ada IP valid.") return;
+
+  navigator.clipboard.writeText(text).then(() => {
+    document.getElementById("status").textContent =
+      "Hasil berhasil disalin!";
+  });
+}
+
+function clearAll() {
+  document.getElementById("ips").value = "";
+  document.getElementById("output").textContent =
+    "Hasil akan muncul di sini...";
+  document.getElementById("count").textContent = "Total: 0 IP";
+  document.getElementById("status").textContent = "";
+}
+</script>
+</body>
+</html>

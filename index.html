@@ -1,669 +1,404 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
-<title>NBA IP Converter</title>
+<meta name="theme-color" content="#050914">
+<title>IP Converter | VRANZZAH OFFICIAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rajdhani:wght@500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #080d18;
-  --panel: #111a2b;
-  --panel2: #172238;
-  --border: #25334c;
-  --blue: #3478f6;
-  --blue2: #1d5edb;
-  --text: #edf3ff;
-  --muted: #8b9bb5;
-  --green: #27d99b;
-  --red: #ff6376;
+  --blue:#087cff;
+  --cyan:#00d9ff;
+  --deep:#050914;
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing:border-box; }
 
 body {
-  min-height: 100vh;
+  margin:0;
+  min-height:100vh;
+  padding:20px 14px 28px;
+  color:#f5f8ff;
+  font-family:'Rajdhani',Arial,sans-serif;
   background:
-    radial-gradient(ellipse at top left, #14274b 0%, transparent 40%),
-    var(--bg);
-  color: var(--text);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-  padding: 30px 16px;
+    radial-gradient(ellipse at 12% 8%,rgba(0,119,255,.28),transparent 32%),
+    radial-gradient(ellipse at 88% 30%,rgba(0,65,180,.25),transparent 35%),
+    radial-gradient(ellipse at 50% 100%,rgba(0,135,255,.18),transparent 42%),
+    repeating-linear-gradient(118deg,transparent 0 17px,rgba(255,255,255,.018) 18px 19px),
+    linear-gradient(145deg,#050812,#10182a 48%,#03060d);
+  overflow-x:hidden;
+}
+
+body:before,body:after {
+  content:"";
+  position:fixed;
+  pointer-events:none;
+  z-index:-1;
+  width:260px;
+  height:260px;
+  border:8px solid rgba(0,132,255,.15);
+  border-radius:42% 58% 62% 38%;
+  transform:rotate(-28deg);
+  filter:drop-shadow(0 0 16px #007bff);
+}
+body:before { left:-180px;top:24%; }
+body:after {
+  right:-190px;
+  bottom:8%;
+  transform:rotate(34deg);
 }
 
 .container {
-  max-width: 900px;
-  margin: auto;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 35px;
-  gap: 15px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-
-.logo {
-  width: 48px;
-  height: 48px;
-  background: linear-gradient(135deg, #3478f6, #1744a5);
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-size: 24px;
-  font-weight: 900;
-  box-shadow: 0 5px 25px #3478f644;
-}
-
-.brand h2 {
-  font-size: 19px;
-  letter-spacing: 1px;
-}
-
-.brand p {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 4px;
-  letter-spacing: 1.5px;
-}
-
-.online {
-  color: var(--green);
-  background: #27d99b15;
-  border: 1px solid #27d99b44;
-  padding: 8px 13px;
-  border-radius: 30px;
-  font-size: 12px;
-  font-weight: 700;
+  width:100%;
+  max-width:780px;
+  margin:0 auto;
 }
 
 .hero {
-  margin-bottom: 25px;
+  position:relative;
+  text-align:center;
+  padding:28px 12px 25px;
+  margin:0 auto 20px;
+  overflow:hidden;
+  border-bottom:2px solid rgba(0,174,255,.7);
+  background:linear-gradient(180deg,rgba(3,10,23,.25),rgba(3,10,23,.8));
 }
 
-.hero h1 {
-  font-size: clamp(27px, 5vw, 38px);
-  letter-spacing: -1px;
-  margin-bottom: 10px;
+.hero:before,.hero:after {
+  content:"";
+  position:absolute;
+  height:5px;
+  width:34%;
+  top:52%;
+  background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),transparent);
+  filter:drop-shadow(0 0 8px var(--cyan));
+  transform:rotate(-8deg);
+}
+.hero:before { left:-4%; }
+.hero:after {
+  right:-4%;
+  transform:rotate(8deg);
 }
 
-.hero h1 span {
-  color: #5792ff;
+.kicker {
+  font-family:Orbitron,sans-serif;
+  font-size:10px;
+  letter-spacing:4px;
+  color:#91cfff;
 }
 
-.hero p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.7;
+.brand {
+  position:relative;
+  z-index:1;
+  margin:12px 0 3px;
+  font-family:'Permanent Marker',Impact,sans-serif;
+  font-size:clamp(43px,10vw,76px);
+  line-height:1.02;
+  color:#f5fbff;
+  letter-spacing:1px;
+  text-shadow:3px 4px 0 #0758c9,0 0 9px #00bfff,0 0 25px #007bff;
+  transform:rotate(-2deg);
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  margin-bottom: 22px;
+.brand-sub {
+  font-family:'Permanent Marker',cursive;
+  font-size:clamp(17px,4vw,26px);
+  color:#fff;
+  text-shadow:0 0 8px #00aaff,2px 3px 0 #0758c9;
 }
 
-.stat-card {
-  background: linear-gradient(145deg, #17243a, #101827);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px;
+.hero-tag {
+  margin-top:13px;
+  font-family:Orbitron,sans-serif;
+  font-size:10px;
+  letter-spacing:2px;
+  color:#a9c8e9;
 }
 
-.stat-label {
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 10px;
+.card {
+  position:relative;
+  padding:clamp(17px,4vw,30px);
+  border:2px solid #087cff;
+  border-radius:22px;
+  background:linear-gradient(145deg,rgba(5,14,31,.97),rgba(4,9,20,.97));
+  box-shadow:0 0 0 4px rgba(0,110,255,.12),0 0 28px rgba(0,110,255,.35),inset 0 0 25px rgba(0,95,255,.08);
 }
 
-.stat-number {
-  font-size: 29px;
-  font-weight: 800;
-}
-
-.stat-number.blue {
-  color: #5792ff;
-}
-
-.stat-number.green {
-  color: var(--green);
-}
-
-.main-card {
-  background: rgba(17, 26, 43, .96);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 25px;
-  box-shadow: 0 20px 60px #0005;
+.card:before {
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px dashed rgba(0,174,255,.28);
+  border-radius:15px;
+  pointer-events:none;
 }
 
 .section-title {
-  font-size: 16px;
-  font-weight: 700;
-  margin-bottom: 17px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  position:relative;
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(17px,4vw,22px);
+  letter-spacing:1px;
+  color:#fff;
+  text-shadow:0 0 12px #008cff;
+  margin:0 0 7px;
 }
 
-.section-title span {
-  background: #3478f622;
-  color: #69a0ff;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-}
-
-.prefix-box {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #0b1425;
-  border: 1px solid #3478f677;
-  border-radius: 12px;
-  padding: 15px 17px;
-  margin-bottom: 24px;
-}
-
-.prefix-value {
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: #6da2ff;
-}
-
-.locked {
-  color: var(--green);
-  font-size: 11px;
-  background: #27d99b15;
-  padding: 7px 11px;
-  border-radius: 20px;
+.info {
+  position:relative;
+  color:#a9bdd8;
+  font-size:15px;
+  margin:0 0 17px;
 }
 
 label {
-  display: block;
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 11px;
+  position:relative;
+  display:block;
+  margin:18px 0 8px;
+  font-family:'Permanent Marker',cursive;
+  font-size:17px;
+  letter-spacing:.5px;
+  color:#f4f8ff;
+  text-shadow:0 0 8px #008cff;
+}
+
+input,textarea {
+  position:relative;
+  width:100%;
+  border:2px solid #087cff;
+  border-radius:13px;
+  padding:14px 16px;
+  background:rgba(2,11,25,.96);
+  color:#eaf6ff;
+  font:600 17px 'Rajdhani',sans-serif;
+  outline:none;
+  box-shadow:inset 0 0 15px rgba(0,95,255,.12),0 0 10px rgba(0,110,255,.12);
+}
+
+input:focus,textarea:focus {
+  border-color:#00d9ff;
+  box-shadow:0 0 15px rgba(0,217,255,.35);
 }
 
 textarea {
-  display: block;
-  width: 100%;
-  min-height: 210px;
-  resize: vertical;
-  background: #0a1220;
-  color: #e3edff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 17px;
-  outline: none;
-  font-family: Consolas, monospace;
-  font-size: 14px;
-  line-height: 1.8;
-  transition: .2s;
-}
-
-textarea:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px #3478f622;
-}
-
-textarea::placeholder {
-  color: #53637c;
-}
-
-.input-info {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 9px;
+  min-height:150px;
+  resize:vertical;
+  font-family:monospace;
+  line-height:1.65;
+  font-size:16px;
 }
 
 .actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 22px;
-  flex-wrap: wrap;
+  position:relative;
+  display:flex;
+  gap:12px;
+  margin:17px 0 22px;
 }
 
 button {
-  border: 0;
-  cursor: pointer;
-  padding: 13px 20px;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 13px;
-  transition: .2s;
-}
-
-button:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.12);
+  border:0;
+  border-radius:13px;
+  padding:14px 16px;
+  min-height:52px;
+  font:800 14px 'Permanent Marker',cursive;
+  letter-spacing:.5px;
+  cursor:pointer;
+  transition:transform .12s,filter .12s;
 }
 
 button:active {
-  transform: scale(.98);
+  transform:scale(.98);
+  filter:brightness(1.15);
 }
 
-.btn-convert {
-  background: linear-gradient(135deg, #4287ff, #205bd5);
-  color: white;
-  flex: 1;
-  box-shadow: 0 5px 20px #3478f633;
+.convert {
+  flex:1;
+  color:white;
+  background:linear-gradient(110deg,#008dff,#073fd5);
+  border:1px solid #36caff;
+  box-shadow:0 0 18px rgba(0,119,255,.55),inset 0 1px rgba(255,255,255,.35);
 }
 
-.btn-reset {
-  background: #26344c;
-  color: #d6e2f7;
+.reset {
+  color:#f2f7ff;
+  background:linear-gradient(145deg,#34445d,#172238);
+  border:1px solid #667d9d;
 }
 
-.result-section {
-  margin-top: 30px;
-  padding-top: 25px;
-  border-top: 1px solid var(--border);
+.result {
+  position:relative;
+  min-height:112px;
+  padding:15px;
+  border:2px solid #087cff;
+  border-radius:13px;
+  background:rgba(1,9,21,.98);
+  color:#00f0a0;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:700 17px/1.65 monospace;
+  box-shadow:inset 0 0 18px rgba(0,110,255,.12),0 0 12px rgba(0,110,255,.16);
 }
 
-.result-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-  gap: 10px;
+.copy {
+  position:relative;
+  width:100%;
+  margin-top:13px;
+  color:#fff;
+  background:linear-gradient(110deg,#263a57,#101b30);
+  border:1px solid #6685b3;
+  box-shadow:0 0 13px rgba(0,110,255,.2);
 }
 
-.result-header h3 {
-  font-size: 15px;
+.stats {
+  position:relative;
+  color:#a9c8e9;
+  font-weight:700;
+  font-size:16px;
+  margin-top:12px;
 }
 
-.result-status {
-  font-size: 10px;
-  padding: 6px 10px;
-  border-radius: 20px;
-  color: var(--muted);
-  background: #26344c;
-}
-
-.result-status.success {
-  background: #27d99b18;
-  color: var(--green);
-}
-
-.result-status.error {
-  background: #ff637618;
-  color: var(--red);
-}
-
-.result-box {
-  background: #080f1c;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 17px;
-  min-height: 170px;
-  color: #64dda9;
-  font-family: Consolas, monospace;
-  font-size: 14px;
-  line-height: 1.9;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.result-placeholder {
-  color: #64748b;
-  font-family: inherit;
-}
-
-.result-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 13px;
-}
-
-.btn-copy {
-  background: #137c60;
-  color: white;
-  flex: 1;
-}
-
-.btn-download {
-  background: #26344c;
-  color: white;
-}
-
-.counts {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 17px;
-}
-
-.count-item {
-  background: #19263a;
-  padding: 10px 14px;
-  border-radius: 9px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.count-item strong {
-  color: white;
-  margin-left: 5px;
-}
-
-.status-message {
-  margin-top: 15px;
-  font-size: 12px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-}
-
-.status-message.success {
-  color: var(--green);
-}
-
-.status-message.error {
-  color: var(--red);
-}
-
-.info-card {
-  margin-top: 20px;
-  background: #101b2d;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px;
-}
-
-.info-card h3 {
-  font-size: 14px;
-  margin-bottom: 14px;
+#status {
+  position:relative;
+  color:#ffd166;
+  font-size:14px;
+  white-space:pre-wrap;
+  margin:7px 0 0;
 }
 
 .rules {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  position:relative;
+  margin-top:22px;
+  padding-top:16px;
+  border-top:1px solid rgba(0,140,255,.4);
+  color:#a9bdd8;
+  font-size:14px;
+  line-height:1.8;
 }
 
-.rule {
-  display: flex;
-  justify-content: space-between;
-  background: #1a2940;
-  border-radius: 8px;
-  padding: 11px;
-  font-size: 12px;
-}
-
-.rule span:first-child {
-  color: var(--muted);
-}
-
-.rule span:last-child {
-  color: #75a7ff;
-  font-weight: 700;
+.rules strong {
+  font-family:Orbitron,sans-serif;
+  color:#60caff;
+  font-size:12px;
+  letter-spacing:1px;
 }
 
 .footer {
-  text-align: center;
-  margin-top: 30px;
-  color: #63728b;
-  font-size: 11px;
-  line-height: 1.8;
+  text-align:center;
+  margin:30px 0 5px;
+  padding:22px 8px 8px;
+  border-top:2px solid rgba(0,140,255,.55);
+  color:#9eb6d4;
+  line-height:1.8;
 }
 
-@media(max-width: 600px) {
-  body {
-    padding: 20px 12px;
-  }
+.footer strong {
+  display:block;
+  font-family:'Permanent Marker',cursive;
+  font-size:clamp(21px,5vw,29px);
+  color:#fff;
+  letter-spacing:1px;
+  text-shadow:0 0 9px #00aaff,2px 3px 0 #0758c9;
+}
 
-  .header {
-    margin-bottom: 27px;
-  }
+.footer .product {
+  font-family:Orbitron,sans-serif;
+  font-size:13px;
+  color:#a9d8ff;
+}
 
-  .brand h2 {
-    font-size: 16px;
-  }
+.footer small {
+  font-size:12px;
+  letter-spacing:1px;
+}
 
-  .main-card {
-    padding: 17px;
-  }
-
-  .stats {
-    gap: 9px;
-  }
-
-  .stat-card {
-    padding: 15px;
-  }
-
-  .stat-number {
-    font-size: 24px;
-  }
-
-  .actions {
-    flex-direction: column;
-  }
-
-  .actions button {
-    width: 100%;
-  }
-
-  .rules {
-    grid-template-columns: 1fr;
-  }
-
-  .online {
-    font-size: 10px;
-  }
+@media(max-width:420px) {
+  body { padding:12px 10px 22px; }
+  .actions { gap:8px; }
+  .actions button { padding:12px 9px;font-size:12px; }
+  .card { border-radius:18px; }
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-  <header class="header">
-    <div class="brand">
-      <div class="logo">N</div>
-      <div>
-        <h2>NBA CONVERTER</h2>
-        <p>NETWORK MANAGEMENT TOOL</p>
-      </div>
-    </div>
-    <div class="online">● SYSTEM READY</div>
-  </header>
+<header class="hero">
+  <div class="kicker">STREET CULTURE • DIGITAL TOOLS</div>
+  <div class="brand">IP CONVERTER</div>
+  <div class="brand-sub">by VRANZZAH OFFICIAL</div>
+  <div class="hero-tag">TURN YOUR IP INTO CODE</div>
+</header>
 
-  <section class="hero">
-    <h1>IP Address <span>Converter.</span></h1>
-    <p>
-      Konversi IP Address menjadi kode NBA secara cepat,
-      praktis dan otomatis.
-    </p>
-  </section>
+<main class="card">
+  <h1 class="section-title">IP ADDRESS CONVERTER</h1>
+  <p class="info">Konversi alamat IP menjadi kode secara cepat dan mudah.</p>
 
-  <section class="stats">
-    <div class="stat-card">
-      <div class="stat-label">TOTAL IP INPUT</div>
-      <div class="stat-number blue" id="totalInput">0</div>
-    </div>
+  <label for="prefix">PREFIX KODE</label>
+  <input id="prefix" value="IP" placeholder="Masukkan prefix">
 
-    <div class="stat-card">
-      <div class="stat-label">SUCCESSFULLY CONVERTED</div>
-      <div class="stat-number green" id="totalSuccess">0</div>
-    </div>
-  </section>
+  <label for="ips">DAFTAR IP ADDRESS</label>
+  <textarea id="ips" placeholder="10.55.1.12&#10;10.55.1.17&#10;10.55.2.16"></textarea>
 
-  <main class="main-card">
+  <div class="actions">
+    <button class="convert" onclick="convert()">⚡ CONVERT IP</button>
+    <button class="reset" onclick="clearAll()">↻ RESET</button>
+  </div>
 
-    <div class="section-title">
-      <span>01</span>
-      Converter Configuration
-    </div>
+  <label>HASIL KONVERSI</label>
+  <div class="result" id="output" aria-live="polite">Hasil akan muncul di sini...</div>
 
-    <label>Prefix Code</label>
+  <button class="copy" onclick="copyResult()">▢ SALIN HASIL</button>
 
-    <div class="prefix-box">
-      <div class="prefix-value">NBA</div>
-      <div class="locked">🔒 LOCKED</div>
-    </div>
+  <div class="stats" id="count">Total: 0 IP</div>
+  <p id="status" role="status"></p>
 
-    <label for="ips">Daftar IP Address</label>
+  <div class="rules">
+    <strong>ATURAN KONVERSI</strong><br>
+    10 = IP (prefix default)<br>
+    55 = E5<br>
+    56 = E6<br>
+    66 = F6<br>
+    81 = H1<br>
+    1–6 = A–F<br>
+    12 = 1.2
+  </div>
+</main>
 
-    <textarea
-      id="ips"
-      placeholder="Masukkan IP Address di sini...
-
-Contoh:
-10.55.1.12
-10.55.1.17
-10.55.2.16"
-      spellcheck="false"
-    ></textarea>
-
-    <div class="input-info">
-      <span>Masukkan satu IP setiap baris</span>
-      <span id="lineCount">0 baris</span>
-    </div>
-
-    <div class="actions">
-      <button class="btn-convert" onclick="convert()">
-        ⚡ CONVERT IP
-      </button>
-      <button class="btn-reset" onclick="clearAll()">
-        ↻ RESET
-      </button>
-    </div>
-
-    <section class="result-section">
-
-      <div class="result-header">
-        <h3>02. Conversion Result</h3>
-        <div class="result-status" id="resultStatus">
-          WAITING
-        </div>
-      </div>
-
-      <div class="result-box result-placeholder" id="output">Hasil konversi akan muncul di sini...</div>
-
-      <div class="result-actions">
-        <button class="btn-copy" onclick="copyResult()">
-          ▣ COPY ALL RESULTS
-        </button>
-
-        <button class="btn-download" onclick="downloadResult()">
-          ↓ TXT
-        </button>
-      </div>
-
-      <div class="counts">
-        <div class="count-item">
-          Berhasil: <strong id="successCount">0</strong>
-        </div>
-
-        <div class="count-item">
-          Gagal: <strong id="errorCount">0</strong>
-        </div>
-      </div>
-
-      <div class="status-message" id="status"></div>
-
-    </section>
-
-  </main>
-
-  <section class="info-card">
-    <h3>ⓘ Conversion Rules</h3>
-
-    <div class="rules">
-      <div class="rule">
-        <span>10</span><span>NBA</span>
-      </div>
-      <div class="rule">
-        <span>55</span><span>E5</span>
-      </div>
-      <div class="rule">
-        <span>56</span><span>E6</span>
-      </div>
-      <div class="rule">
-        <span>66</span><span>F6</span>
-      </div>
-      <div class="rule">
-        <span>81</span><span>H1</span>
-      </div>
-      <div class="rule">
-        <span>1–6</span><span>A–F</span>
-      </div>
-      <div class="rule">
-        <span>12</span><span>1.2</span>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <p>NBA IP CONVERTER</p>
-    <p>Professional Network Management Tool</p>
-    <p>© 2026 All Rights Reserved</p>
-  </footer>
+<footer class="footer">
+  <strong>VRANZZAH OFFICIAL</strong>
+  <div class="product">IP CONVERTER</div>
+  Street Culture • Digital Tools<br>
+  © 2026 VRANZZAH OFFICIAL<br>
+  <small>ALL RIGHTS RESERVED</small>
+</footer>
 
 </div>
 
 <script>
-
-// PREFIX DIKUNCI PERMANEN
-const PREFIX = "NBA";
-
-let convertedResults = [];
-let hasConverted = false;
-
-const ips = document.getElementById("ips");
-
-ips.addEventListener("input", function() {
-  const lines = ips.value.split(/\r?\n/);
-  const total = lines.filter(x => x.trim()).length;
-
-  document.getElementById("lineCount").textContent =
-    total + " IP";
-
-  document.getElementById("totalInput").textContent =
-    total;
-});
-
 function convert() {
-
-  const input = ips.value;
+  const prefix = document.getElementById("prefix").value.trim();
+  const input = document.getElementById("ips").value;
   const output = [];
   const errors = [];
 
-  const lines = input.split(/\r?\n/);
+  if (!prefix) {
+    document.getElementById("status").textContent =
+      "Prefix tidak boleh kosong.";
+    return;
+  }
 
-  lines.forEach((line, index) => {
-
+  input.split(/\r?\n/).forEach((line,index) => {
     const ip = line.trim();
-
     if (!ip) return;
 
-    const match = ip.match(
-      /^10\.(\d{1,3})\.([1-6])\.(\d{1,3})$/
-    );
+    const match = ip.match(/^10\.(\d{1,3})\.([1-6])\.(\d{1,3})$/);
 
     if (!match) {
-      errors.push("Baris " + (index + 1) + ": " + ip);
+      errors.push("Baris " + (index+1) + ": " + ip);
       return;
     }
 
@@ -671,173 +406,71 @@ function convert() {
     const third = Number(match[2]);
     const last = Number(match[3]);
 
-    if (
-      second < 10 || second > 99 ||
-      last < 10 || last > 99
-    ) {
-      errors.push("Baris " + (index + 1) + ": " + ip);
+    if (second < 10 || second > 99 || last < 10 || last > 99) {
+      errors.push("Baris " + (index+1) + ": " + ip);
       return;
     }
 
     const letters = "ABCDEFGHI";
-
-    const code =
-      letters[Math.floor(second / 10) - 1];
-
     const secondCode =
-      code + (second % 10);
+      letters[Math.floor(second/10)-1] + (second%10);
 
-    const thirdCode =
-      "ABCDEF"[third - 1];
-
-    const lastCode =
-      Math.floor(last / 10) + "." + (last % 10);
+    const thirdCode = "ABCDEF"[third-1];
+    const lastCode = Math.floor(last/10) + "." + (last%10);
 
     output.push(
-      `${PREFIX}.${secondCode}.${thirdCode}.${lastCode}`
+      `${prefix}.${secondCode}.${thirdCode}.${lastCode}`
     );
-
   });
 
-  convertedResults = output;
-  hasConverted = true;
-
-  const result = document.getElementById("output");
-  const status = document.getElementById("status");
-  const badge = document.getElementById("resultStatus");
-
-  result.textContent =
+  document.getElementById("output").textContent =
     output.join("\n") || "Tidak ada IP valid.";
 
-  result.classList.remove("result-placeholder");
+  document.getElementById("count").textContent =
+    "Total berhasil: " + output.length +
+    " IP | Gagal: " + errors.length + " IP";
 
-  document.getElementById("successCount").textContent =
-    output.length;
-
-  document.getElementById("errorCount").textContent =
-    errors.length;
-
-  document.getElementById("totalSuccess").textContent =
-    output.length;
-
-  document.getElementById("totalInput").textContent =
-    lines.filter(x => x.trim()).length;
-
-  badge.textContent =
-    errors.length ? "PARTIAL RESULT" : "SUCCESS";
-
-  badge.className =
+  document.getElementById("status").textContent =
     errors.length
-      ? "result-status error"
-      : "result-status success";
-
-  if (errors.length) {
-    status.className = "status-message error";
-    status.textContent =
-      "IP tidak valid:\n" + errors.join("\n");
-  } else if (output.length) {
-    status.className = "status-message success";
-    status.textContent =
-      "✓ Semua IP berhasil dikonversi.";
-  } else {
-    status.className = "status-message error";
-    status.textContent =
-      "Tidak ditemukan IP untuk dikonversi.";
-  }
-
+      ? "IP tidak valid:\n" + errors.join("\n")
+      : "Semua IP berhasil dikonversi.";
 }
 
 async function copyResult() {
+  const text = document.getElementById("output").textContent;
 
-  if (!hasConverted || convertedResults.length === 0) {
-    showMessage("Belum ada hasil untuk disalin.", "error");
-    return;
-  }
-
-  const text = convertedResults.join("\n");
+  if (!text ||
+      text === "Hasil akan muncul di sini..." ||
+      text === "Tidak ada IP valid.") return;
 
   try {
-    await navigator.clipboard.writeText(text);
-    showMessage("✓ Hasil berhasil disalin!", "success");
-  } catch (error) {
-    const temp = document.createElement("textarea");
-    temp.value = text;
-    document.body.appendChild(temp);
-    temp.select();
-
-    try {
-      document.execCommand("copy");
-      showMessage("✓ Hasil berhasil disalin!", "success");
-    } catch (e) {
-      showMessage("Gagal menyalin hasil.", "error");
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const area = document.createElement("textarea");
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      if (!ok) throw new Error("copy failed");
     }
 
-    temp.remove();
+    document.getElementById("status").textContent =
+      "Hasil berhasil disalin!";
+  } catch (e) {
+    document.getElementById("status").textContent =
+      "Gagal menyalin. Silakan salin hasil secara manual.";
   }
-
-}
-
-function downloadResult() {
-
-  if (!hasConverted || convertedResults.length === 0) {
-    showMessage("Belum ada hasil untuk didownload.", "error");
-    return;
-  }
-
-  const blob = new Blob(
-    [convertedResults.join("\n")],
-    { type: "text/plain;charset=utf-8" }
-  );
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = "NBA-IP-Results.txt";
-  a.click();
-
-  URL.revokeObjectURL(url);
-
-  showMessage("✓ File berhasil didownload.", "success");
-}
-
-function showMessage(message, type) {
-
-  const status = document.getElementById("status");
-
-  status.textContent = message;
-  status.className = "status-message " + type;
-
 }
 
 function clearAll() {
-
-  ips.value = "";
-
-  convertedResults = [];
-  hasConverted = false;
-
+  document.getElementById("ips").value = "";
   document.getElementById("output").textContent =
-    "Hasil konversi akan muncul di sini...";
-
-  document.getElementById("output")
-    .classList.add("result-placeholder");
-
-  document.getElementById("totalInput").textContent = "0";
-  document.getElementById("totalSuccess").textContent = "0";
-  document.getElementById("successCount").textContent = "0";
-  document.getElementById("errorCount").textContent = "0";
-  document.getElementById("lineCount").textContent = "0 IP";
-
+    "Hasil akan muncul di sini...";
+  document.getElementById("count").textContent = "Total: 0 IP";
   document.getElementById("status").textContent = "";
-
-  const badge = document.getElementById("resultStatus");
-  badge.textContent = "WAITING";
-  badge.className = "result-status";
-
 }
-
 </script>
-
 </body>
 </html>

@@ -1,286 +1,190 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050914">
-<title>NBA IP Converter | VRANZZAH OFFICIAL</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP CONVERTER by VRANZZAH OFFICIAL</title>
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Rajdhani:wght@500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#087cff;--cyan:#00d9ff;--deep:#050914}
 *{box-sizing:border-box}
-body{
-  margin:0;min-height:100vh;padding:20px 14px 28px;color:#f5f8ff;
-  font-family:'Rajdhani',Arial,sans-serif;
-  background:
-    radial-gradient(ellipse at 12% 8%,rgba(0,119,255,.28),transparent 32%),
-    radial-gradient(ellipse at 88% 30%,rgba(0,65,180,.25),transparent 35%),
-    radial-gradient(ellipse at 50% 100%,rgba(0,135,255,.18),transparent 42%),
-    repeating-linear-gradient(118deg,transparent 0 17px,rgba(255,255,255,.018) 18px 19px),
-    linear-gradient(145deg,#050812,#10182a 48%,#03060d);
-  overflow-x:hidden
-}
-body:before,body:after{
-  content:"";position:fixed;pointer-events:none;z-index:-1;width:260px;height:260px;
-  border:8px solid rgba(0,132,255,.15);border-radius:42% 58% 62% 38%;
-  transform:rotate(-28deg);filter:drop-shadow(0 0 16px #007bff)
-}
-body:before{left:-180px;top:24%}
-body:after{right:-190px;bottom:8%;transform:rotate(34deg)}
-.container{width:100%;max-width:780px;margin:0 auto}
-.hero{
-  position:relative;text-align:center;padding:28px 12px 25px;margin:0 auto 20px;
-  overflow:hidden;border-bottom:2px solid rgba(0,174,255,.7);
-  background:linear-gradient(180deg,rgba(3,10,23,.25),rgba(3,10,23,.8))
-}
-.hero:before,.hero:after{
-  content:"";position:absolute;height:5px;width:34%;top:52%;
-  background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),transparent);
-  filter:drop-shadow(0 0 8px var(--cyan));transform:rotate(-8deg)
-}
-.hero:before{left:-4%}.hero:after{right:-4%;transform:rotate(8deg)}
-.brand{
-  position:relative;z-index:1;margin:12px 0 3px;
-  font-family:'Permanent Marker',Impact,sans-serif;font-size:clamp(43px,10vw,76px);
-  line-height:1.02;color:#f5fbff;letter-spacing:1px;
-  text-shadow:3px 4px 0 #0758c9,0 0 9px #00bfff,0 0 25px #007bff;transform:rotate(-2deg)
-}
-.brand-sub{
-  font-family:'Permanent Marker',cursive;font-size:clamp(17px,4vw,26px);
-  color:#fff;text-shadow:0 0 8px #00aaff,2px 3px 0 #0758c9
-}
-.hero-tag{margin-top:13px;font-family:Orbitron,sans-serif;font-size:10px;letter-spacing:2px;color:#a9c8e9}
-.back{display:block;text-align:center;color:#91cfff;text-decoration:none;margin:0 0 15px;font-weight:700}
-.card{
-  position:relative;padding:clamp(17px,4vw,30px);border:2px solid #087cff;border-radius:22px;
-  background:linear-gradient(145deg,rgba(5,14,31,.97),rgba(4,9,20,.97));
-  box-shadow:0 0 0 4px rgba(0,110,255,.12),0 0 28px rgba(0,110,255,.35),inset 0 0 25px rgba(0,95,255,.08)
-}
-.card:before{
-  content:"";position:absolute;inset:7px;border:1px dashed rgba(0,174,255,.28);
-  border-radius:15px;pointer-events:none
-}
-.section-title{
-  position:relative;font-family:Orbitron,sans-serif;font-size:clamp(17px,4vw,22px);
-  letter-spacing:1px;color:#fff;text-shadow:0 0 12px #008cff;margin:0 0 7px
-}
-.info{position:relative;color:#a9bdd8;font-size:15px;margin:0 0 17px}
-label{
-  position:relative;display:block;margin:18px 0 8px;font-family:'Permanent Marker',cursive;
-  font-size:17px;letter-spacing:.5px;color:#f4f8ff;text-shadow:0 0 8px #008cff
-}
-input,textarea{
-  position:relative;width:100%;border:2px solid #087cff;border-radius:13px;padding:14px 16px;
-  background:rgba(2,11,25,.96);color:#eaf6ff;font:600 17px 'Rajdhani',sans-serif;
-  outline:none;box-shadow:inset 0 0 15px rgba(0,95,255,.12),0 0 10px rgba(0,110,255,.12)
-}
-input:focus,textarea:focus{border-color:#00d9ff;box-shadow:0 0 15px rgba(0,217,255,.35)}
-input[readonly]{background:#101b30;color:#60aaff;font-weight:800;cursor:not-allowed}
-textarea{min-height:150px;resize:vertical;font-family:monospace;line-height:1.65;font-size:16px}
-.actions{position:relative;display:flex;gap:12px;margin:17px 0 22px}
-button{
-  border:0;border-radius:13px;padding:14px 16px;min-height:52px;
-  font:800 14px 'Permanent Marker',cursive;letter-spacing:.5px;cursor:pointer;
-  transition:transform .12s,filter .12s
-}
-button:active{transform:scale(.98);filter:brightness(1.15)}
-.convert{
-  flex:1;color:white;background:linear-gradient(110deg,#008dff,#073fd5);
-  border:1px solid #36caff;box-shadow:0 0 18px rgba(0,119,255,.55),inset 0 1px rgba(255,255,255,.35)
-}
-.reset{color:#f2f7ff;background:linear-gradient(145deg,#34445d,#172238);border:1px solid #667d9d}
-.result{
-  position:relative;min-height:112px;padding:15px;border:2px solid #087cff;border-radius:13px;
-  background:rgba(1,9,21,.98);color:#00f0a0;white-space:pre-wrap;overflow-wrap:anywhere;
-  font:700 17px/1.65 monospace;box-shadow:inset 0 0 18px rgba(0,110,255,.12),0 0 12px rgba(0,110,255,.16)
-}
-.copy{
-  position:relative;width:100%;margin-top:13px;color:#fff;
-  background:linear-gradient(110deg,#263a57,#101b30);border:1px solid #6685b3;
-  box-shadow:0 0 13px rgba(0,110,255,.2)
-}
-.stats{position:relative;color:#a9c8e9;font-weight:700;font-size:16px;margin-top:12px}
-#status{position:relative;color:#ffd166;font-size:14px;white-space:pre-wrap;margin:7px 0 0}
-.rules{
-  position:relative;margin-top:22px;padding-top:16px;border-top:1px solid rgba(0,140,255,.4);
-  color:#a9bdd8;font-size:14px;line-height:1.8
-}
-.rules strong{font-family:Orbitron,sans-serif;color:#60caff;font-size:12px;letter-spacing:1px}
-.footer{
-  text-align:center;margin:30px 0 5px;padding:22px 8px 8px;
-  border-top:2px solid rgba(0,140,255,.55);color:#9eb6d4;line-height:1.8
-}
-.footer strong{
-  display:block;font-family:'Permanent Marker',cursive;font-size:clamp(21px,5vw,29px);
-  color:#fff;letter-spacing:1px;text-shadow:0 0 9px #00aaff,2px 3px 0 #0758c9
-}
-.footer .product{font-family:Orbitron,sans-serif;font-size:13px;color:#a9d8ff}
-.footer small{font-size:12px;letter-spacing:1px}
-@media(max-width:520px){
-  body{padding:12px 10px 22px}
-  .actions{gap:8px;flex-direction:column}
-  .actions button{padding:12px 9px;font-size:12px}
-  .card{border-radius:18px}
-}
+body{margin:0;padding:15px;background:radial-gradient(ellipse at top,#102d58,#050914 65%);color:white;font-family:Rajdhani,Arial,sans-serif;min-height:100vh}
+.container{max-width:780px;margin:auto}
+.hero{text-align:center;padding:30px 8px;border-bottom:2px solid #087cff;margin-bottom:20px}
+.brand{font:clamp(38px,9vw,70px) 'Permanent Marker';color:white;text-shadow:3px 4px #0758c9,0 0 20px #00aaff}
+.sub{font:22px 'Permanent Marker';text-shadow:0 0 10px #008cff}
+.tag{font:11px Orbitron;letter-spacing:2px;color:#9bcfff;margin-top:12px}
+.card{padding:25px 20px;border:2px solid #087cff;border-radius:18px;background:linear-gradient(145deg,#101c32,#050b18);box-shadow:0 0 25px #0066bb66}
+h2{font:20px Orbitron;color:#60baff}
+.info{color:#a9bdd8}
+label{display:block;margin:18px 0 8px;font:17px 'Permanent Marker';color:#8dcaff}
+input,textarea{width:100%;padding:14px;border:2px solid #087cff;border-radius:10px;background:#030b19;color:white;font:16px monospace;outline:none}
+input[readonly]{color:#60baff;background:#101b30}
+textarea{min-height:145px;resize:vertical}
+.buttons{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap}
+button{flex:1;min-height:48px;padding:12px;border:1px solid #39baff;border-radius:10px;background:linear-gradient(110deg,#008dff,#073fd5);color:white;font:700 14px 'Permanent Marker';cursor:pointer}
+button.reset{background:#34445d;border-color:#667d9d}
+button.copy{width:100%;background:linear-gradient(110deg,#087dba,#0750a8)}
+.result{min-height:100px;padding:15px;border:2px solid #087cff;border-radius:10px;background:#030b19;color:#00e9a0;font:16px/1.8 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#count{margin-top:12px;color:#79baff}
+#status{color:#ffd166;white-space:pre-wrap}
+.rules{margin-top:22px;padding-top:15px;border-top:1px solid #087cff;color:#a9bdd8;line-height:1.8;font-size:14px}
+.rules strong{font:12px Orbitron;color:#60caff}
+footer{text-align:center;border-top:2px solid #087cff;margin-top:25px;padding:22px;color:#a9bdd8}
+footer strong{display:block;font:25px 'Permanent Marker';color:white;text-shadow:0 0 10px #008cff}
+@media(max-width:520px){body{padding:10px}.card{padding:18px 14px}.buttons{flex-direction:column}}
 </style>
 </head>
 <body>
 <div class="container">
-  <header class="hero">
-    <div class="brand">IP CONVERTER</div>
-    <div class="brand-sub">by VRANZZAH OFFICIAL</div>
-    <div class="hero-tag">TURN YOUR IP INTO CODE</div>
-  </header>
+<header class="hero">
+<div class="brand">IP CONVERTER</div>
+<div class="sub">by VRANZZAH OFFICIAL</div>
+<div class="tag">TURN YOUR IP INTO CODE</div>
+</header>
 
-  <a class="back" href="index.html">← KEMBALI KE FPOLL</a>
+<main class="card">
+<h2>NBA IP ADDRESS CONVERTER</h2>
+<p class="info">Konversi alamat IP ke kode NBA dan sebaliknya.</p>
 
-  <main class="card">
-    <h1 class="section-title">NBA IP ADDRESS CONVERTER</h1>
-    <p class="info">Konversi alamat IP ke kode NBA dan sebaliknya.</p>
+<label>PREFIX KODE</label>
+<input value="NBA" readonly>
 
-    <label for="prefix">PREFIX KODE</label>
-    <input id="prefix" value="NBA" readonly aria-readonly="true">
+<label>INPUT DATA</label>
+<textarea id="input" placeholder="Masukkan IP atau kode NBA di sini..."></textarea>
 
-    <label for="ips">INPUT DATA</label>
-    <textarea id="ips" placeholder="IP: 10.55.1.12&#10;NBA: NBA.E5.A.1.2"></textarea>
+<div class="buttons">
+<button onclick="ipToNba()">⚡ CONVERT IP → NBA</button>
+<button onclick="nbaToIp()">⚡ CONVERT NBA → IP</button>
+<button class="reset" onclick="resetAll()">↻ RESET</button>
+</div>
 
-    <div class="actions">
-      <button class="convert" type="button" onclick="convertIpToNba()">⚡ CONVERT IP → NBA</button>
-      <button class="convert" type="button" onclick="convertNbaToIp()">⚡ CONVERT NBA → IP</button>
-      <button class="reset" type="button" onclick="clearAll()">↻ RESET</button>
-    </div>
+<label>HASIL KONVERSI</label>
+<div class="result" id="output">Hasil akan muncul di sini...</div>
+<button class="copy" onclick="copyResult()">▢ SALIN HASIL</button>
+<div id="count">Total: 0 data</div>
+<p id="status"></p>
 
-    <label>HASIL KONVERSI</label>
-    <div class="result" id="output" aria-live="polite">Hasil akan muncul di sini...</div>
-    <button class="copy" type="button" onclick="copyResult()">▢ SALIN HASIL</button>
-    <div class="stats" id="count">Total: 0 data</div>
-    <p id="status" role="status"></p>
+<div class="rules">
+<strong>CONVERSION INFO</strong><br>
+10 = NBA<br>
+55 = E5<br>
+56 = E6<br>
+66 = F6<br>
+81 = H1<br>
+83 = H3<br>
+1 = A, 2 = B, 3 = C, 4 = D, 5 = E, 6 = F<br>
+45 = 4.5<br>
+12 = 1.2
+</div>
+</main>
 
-    <div class="rules">
-      <strong>ATURAN KONVERSI</strong><br>
-      Prefix NBA = tetap / tidak dapat diubah<br>
-      IP 10.55.1.12 = NBA.E5.A.1.2<br>
-      E5 = 55, E6 = 56, F6 = 66, H1 = 81<br>
-      A–F = 1–6<br>
-      1.2 = 12 (oktet terakhir)
-    </div>
-  </main>
-
-  <footer class="footer">
-    <strong>VRANZZAH OFFICIAL</strong>
-    <div class="product">NBA IP CONVERTER</div>
-    © 2026 VRANZZAH OFFICIAL<br>
-    <small>ALL RIGHTS RESERVED</small>
-  </footer>
+<footer>
+<strong>VRANZZAH OFFICIAL</strong>
+NBA IP CONVERTER<br>
+© 2026 ALL RIGHTS RESERVED
+</footer>
 </div>
 
 <script>
-const PLACEHOLDER = "Hasil akan muncul di sini...";
+const LETTERS = "ABCDEFGHI";
+const LAST_PLACEHOLDER = "Hasil akan muncul di sini...";
 
-function showResults(output, errors) {
-  document.getElementById("output").textContent = output.join("\n") || "Tidak ada data valid.";
-  document.getElementById("count").textContent =
-    "Total berhasil: " + output.length + " data | Gagal: " + errors.length + " data";
-  document.getElementById("status").textContent = errors.length
-    ? "Data tidak valid:\n" + errors.join("\n")
-    : "Semua data berhasil dikonversi.";
+function showResults(results, errors) {
+ document.getElementById("output").textContent =
+   results.length ? results.join("\n") : "Tidak ada data valid.";
+ document.getElementById("count").textContent =
+   "Total berhasil: " + results.length + " data | Gagal: " + errors.length + " data";
+ document.getElementById("status").textContent =
+   errors.length ? "Data tidak valid:\n" + errors.join("\n") : "Konversi selesai.";
 }
 
-// IP 10.55.1.12 -> NBA.E5.A.1.2
-function convertIpToNba() {
-  const input = document.getElementById("ips").value;
-  const output = [], errors = [];
+// Contoh: 10.83.3.45 -> NBA.H3.C.4.5
+function ipToNba() {
+ const lines = document.getElementById("input").value.split(/\r?\n/);
+ const results = [], errors = [];
 
-  input.split(/\r?\n/).forEach((line, index) => {
-    const ip = line.trim();
-    if (!ip) return;
+ lines.forEach((line, i) => {
+   const ip = line.trim();
+   if (!ip) return;
 
-    const match = ip.match(/^10\.(\d{1,2})\.([1-6])\.(\d{1,2})$/);
-    if (!match) {
-      errors.push("Baris " + (index + 1) + ": " + ip);
-      return;
-    }
+   const m = ip.match(/^10\.(\d{1,2})\.([1-6])\.(\d{1,2})$/);
+   if (!m) {
+     errors.push("Baris " + (i+1) + ": " + ip);
+     return;
+   }
 
-    const second = Number(match[1]);
-    const third = Number(match[2]);
-    const last = Number(match[3]);
+   const second = Number(m[1]);
+   const third = Number(m[2]);
+   const last = Number(m[3]);
 
-    if (second < 10 || second > 99 || last < 10 || last > 99) {
-      errors.push("Baris " + (index + 1) + ": " + ip);
-      return;
-    }
+   if (second < 10 || second > 99 || last < 10 || last > 99) {
+     errors.push("Baris " + (i+1) + ": " + ip);
+     return;
+   }
 
-    const letters = "ABCDEFGHI";
-    const secondCode = letters[Math.floor(second / 10) - 1] + (second % 10);
-    const thirdCode = "ABCDEF"[third - 1];
-    const lastCode = Math.floor(last / 10) + "." + (last % 10);
+   const secondCode =
+     LETTERS[Math.floor(second / 10)-1] + (second % 10);
+   const thirdCode = "ABCDEF"[third-1];
+   const lastCode = Math.floor(last/10) + "." + (last%10);
 
-    output.push("NBA." + secondCode + "." + thirdCode + "." + lastCode);
-  });
+   results.push("NBA." + secondCode + "." + thirdCode + "." + lastCode);
+ });
 
-  showResults(output, errors);
+ showResults(results, errors);
 }
 
-// NBA.E5.A.1.2 -> IP 10.55.1.12
-function convertNbaToIp() {
-  const input = document.getElementById("ips").value;
-  const output = [], errors = [];
+// Contoh: NBA.H3.C.4.5 -> 10.83.3.45
+function nbaToIp() {
+ const lines = document.getElementById("input").value.split(/\r?\n/);
+ const results = [], errors = [];
 
-  input.split(/\r?\n/).forEach((line, index) => {
-    const code = line.trim().toUpperCase();
-    if (!code) return;
+ lines.forEach((line, i) => {
+   const code = line.trim().toUpperCase();
+   if (!code) return;
 
-    const match = code.match(/^NBA\.([A-I])([0-9])\.([A-F])\.([0-9])\.([0-9])$/);
-    if (!match) {
-      errors.push("Baris " + (index + 1) + ": " + line.trim());
-      return;
-    }
+   const m = code.match(/^NBA\.([A-I])([0-9])\.([A-F])\.([0-9])\.([0-9])$/);
+   if (!m) {
+     errors.push("Baris " + (i+1) + ": " + line.trim());
+     return;
+   }
 
-    const second = ("ABCDEFGHI".indexOf(match[1]) + 1) * 10 + Number(match[2]);
-    const third = "ABCDEF".indexOf(match[3]) + 1;
-    const last = Number(match[4]) * 10 + Number(match[5]);
+   const second = (LETTERS.indexOf(m[1])+1)*10 + Number(m[2]);
+   const third = "ABCDEF".indexOf(m[3])+1;
+   const last = Number(m[4])*10 + Number(m[5]);
 
-    if (second < 10 || second > 99 || last < 10 || last > 99) {
-      errors.push("Baris " + (index + 1) + ": " + line.trim());
-      return;
-    }
+   results.push("10." + second + "." + third + "." + last);
+ });
 
-    output.push("10." + second + "." + third + "." + last);
-  });
+ showResults(results, errors);
+}
 
-  showResults(output, errors);
+function resetAll() {
+ document.getElementById("input").value = "";
+ document.getElementById("output").textContent = LAST_PLACEHOLDER;
+ document.getElementById("count").textContent = "Total: 0 data";
+ document.getElementById("status").textContent = "";
 }
 
 async function copyResult() {
-  const text = document.getElementById("output").textContent;
-  if (!text || text === PLACEHOLDER || text === "Tidak ada data valid.") return;
+ const text = document.getElementById("output").textContent;
+ if (!text || text === LAST_PLACEHOLDER || text === "Tidak ada data valid.") return;
 
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-    } else {
-      const area = document.createElement("textarea");
-      area.value = text;
-      document.body.appendChild(area);
-      area.select();
-      const ok = document.execCommand("copy");
-      area.remove();
-      if (!ok) throw new Error("copy failed");
-    }
-    document.getElementById("status").textContent = "Hasil berhasil disalin!";
-  } catch (error) {
-    document.getElementById("status").textContent =
-      "Gagal menyalin. Silakan salin hasil secara manual.";
-  }
-}
-
-function clearAll() {
-  document.getElementById("ips").value = "";
-  document.getElementById("output").textContent = PLACEHOLDER;
-  document.getElementById("count").textContent = "Total: 0 data";
-  document.getElementById("status").textContent = "";
+ try {
+   if (navigator.clipboard && window.isSecureContext) {
+     await navigator.clipboard.writeText(text);
+   } else {
+     const area = document.createElement("textarea");
+     area.value = text;
+     document.body.appendChild(area);
+     area.select();
+     document.execCommand("copy");
+     area.remove();
+   }
+   document.getElementById("status").textContent = "Hasil berhasil disalin!";
+ } catch(e) {
+   document.getElementById("status").textContent = "Silakan salin hasil secara manual.";
+ }
 }
 </script>
 </body>
